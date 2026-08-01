@@ -1,0 +1,4 @@
+aiohttp
+selectolax
+pandas
+pyarrow
