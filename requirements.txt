@@ -3,3 +3,4 @@ selectolax
 pandas
 pyarrow
 charset_normalizer
+pyyaml

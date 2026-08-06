@@ -1,0 +1,17 @@
+WordPress:
+  - signal_type: header
+    key: X-Powered-By
+    pattern: ["WP Engine", "Seravo"]
+    confidence: 0.6 # WP Engine and Seravo usually are indirect signals
+  - signal_type: meta_generator
+    pattern: "WordPress"
+    confidence: 0.9 # generator tag is rarely falsified
+  - signal_type: path
+    pattern: "wp-content"
+    confidence: 0.85
+  - signal_type: path
+    pattern: "wp-includes"
+    confidence: 0.85
+  - signal_type: html-body
+    pattern: "WordPress"
+    confidence: 0.4
