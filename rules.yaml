@@ -33,7 +33,7 @@ WooCommerce:
   - signal_type: cookie
     key: wp_woocommerce_session_
     pattern: ".+"
-    confidence: 0.55 # real cookie name has a per-site hash suffix (wp_woocommerce_session_<hash>) - match as a key prefix, not an exact key
+    confidence: 0.55 # real cookie name has a hash-suffix
 
 Shopify:
   - signal_type: header
@@ -66,15 +66,15 @@ Shopify:
     confidence: 0.6
   - signal_type: cookie
     key: cart_currency
-    pattern: ".+" # Shows up on cart interaction, crawler does not do that(I hope)
+    pattern: ".+" # Shows up on cart interaction
     confidence: 0.45
   - signal_type: cookie
     key: _shopify_y
-    pattern: ".+" # Set up by client on JS, crawler does not do it
+    pattern: ".+" # Set up by client on JS
     confidence: 0.3
   - signal_type: robots
     pattern: "we use Shopify as our ecommerce platform"
-    confidence: 0.95 # Comment found on robots.txt
+    confidence: 0.95 # Comment found in robots.txt
   - signal_type: robots
     pattern: "Disallow: /checkouts/"
     confidence: 0.5
@@ -83,7 +83,7 @@ Shopify:
     confidence: 0.6 # Syntax used for escaping + in Shopify
   - signal_type: dns_cname
     pattern: "shops\\.myshopify\\.com\\.?$"
-    confidence: 0.9 # Official CNAME target Shopify requires for custom domains, hard to falsify without controlling DNS
+    confidence: 0.9 # Shopify requires this CNAME domain, hard to falsify
 
 Wix:
   - signal_type: header
@@ -93,7 +93,7 @@ Wix:
   - signal_type: header
     key: X-Meta-Site-Id
     pattern: ".+"
-    confidence: 0.9 # permanent per-site UUID assigned at site creation, survives domain/template changes
+    confidence: 0.9 # permanent per-site UUID assigned at site creation, survives domain changes
   - signal_type: meta_generator
     pattern: "Wix.com Website Builder"
     confidence: 0.9
@@ -102,17 +102,21 @@ Wix:
     confidence: 0.85
   - signal_type: html-body
     pattern: "wix.com"
-    confidence: 0.3 # weak alone, wix.com gets mentioned incidentally on unrelated pages too
+    confidence: 0.3 # weak alone
 
 Squarespace:
   - signal_type: header
+    key: Server
+    pattern: "Squarespace"
+    confidence: 0.85 # simplest and currently most reliable Squarespace signal
+  - signal_type: header
     key: X-ServedBy
     pattern: "squarespace"
-    confidence: 0.55 # header format has shifted across Squarespace infra generations, less reliable than it used to be
+    confidence: 0.55
   - signal_type: cookie
     key: SS_MID
     pattern: ".+"
-    confidence: 0.8 # set server-side on essentially every visit
+    confidence: 0.8 # set server-side on every visit
   - signal_type: path
     pattern: "static1.squarespace.com"
     confidence: 0.85
@@ -123,7 +127,7 @@ Squarespace:
 Weebly:
   - signal_type: path
     pattern: "cdn2.editmysite.com"
-    confidence: 0.85 # Weebly's CDN post Square acquisition, almost every asset loads from here
+    confidence: 0.85 # Weebly's CDN post Square acquisition
   - signal_type: meta_generator
     pattern: "Weebly"
     confidence: 0.85
@@ -148,7 +152,7 @@ Joomla:
     confidence: 0.7
   - signal_type: robots
     pattern: "Disallow: /administrator/"
-    confidence: 0.4 # weak alone, /administrator/ is just Joomla's default admin path convention
+    confidence: 0.4 # weak alone
 
 Drupal:
   - signal_type: header
@@ -158,7 +162,7 @@ Drupal:
   - signal_type: header
     key: X-Drupal-Cache
     pattern: ".+"
-    confidence: 0.75 # internal cache-status header with Drupal-specific naming
+    confidence: 0.75 # internal cache-status header
   - signal_type: header
     key: X-Drupal-Dynamic-Cache
     pattern: ".+"
@@ -171,13 +175,13 @@ Drupal:
     confidence: 0.75
   - signal_type: path
     pattern: "core/misc/drupal.js"
-    confidence: 0.75 # Drupal 8+; Drupal 7 sites serve misc/drupal.js instead (no /core/ prefix)
+    confidence: 0.75
 
 Magento:
   - signal_type: header
     key: X-Magento-Vary
     pattern: ".+"
-    confidence: 0.85 # full-page-cache context hash, essentially unique to Magento
+    confidence: 0.85
   - signal_type: header
     key: X-Magento-Tags
     pattern: ".+"
@@ -193,10 +197,10 @@ Magento:
   - signal_type: cookie
     key: form_key
     pattern: ".+"
-    confidence: 0.3 # generic-sounding cookie name reused by other stacks too, weak alone
+    confidence: 0.3
   - signal_type: path
     pattern: "static/version"
-    confidence: 0.6 # Magento 2 static asset versioning path fragment
+    confidence: 0.6
 
 PrestaShop:
   - signal_type: meta_generator
@@ -205,10 +209,10 @@ PrestaShop:
   - signal_type: cookie
     key: "PrestaShop-"
     pattern: ".+"
-    confidence: 0.7 # real cookie name is "PrestaShop-" + an md5 hash, match as a key prefix, not an exact key
+    confidence: 0.7
   - signal_type: path
     pattern: "/themes/"
-    confidence: 0.3 # generic path fragment shared with many PHP stacks, only useful combined with other signals
+    confidence: 0.3
 
 OpenCart:
   - signal_type: path
@@ -216,15 +220,14 @@ OpenCart:
     confidence: 0.7
   - signal_type: html-body
     pattern: "<!-- OpenCart"
-    confidence: 0.75 # version comment some themes leave in the page source; OpenCart has no distinctive header/cookie of its own, so this pair carries most of the weight
-
+    confidence: 0.75 
 BigCommerce:
   - signal_type: path
     pattern: "cdn11.bigcommerce.com"
     confidence: 0.85
   - signal_type: html-body
     pattern: "stencil-utils"
-    confidence: 0.6 # Stencil theme framework's client-side JS library
+    confidence: 0.6
 
 Webflow:
   - signal_type: meta_generator
@@ -244,7 +247,7 @@ Ghost:
     confidence: 0.75
   - signal_type: meta_generator
     pattern: "Ghost"
-    confidence: 0.8 # slightly lower than WP/Drupal since "Ghost" alone is a common word to match on
+    confidence: 0.8 # can be common to match on
   - signal_type: path
     pattern: "ghost/api"
     confidence: 0.7
@@ -255,12 +258,12 @@ Elementor:
     confidence: 0.85
   - signal_type: html-body
     pattern: "elementor"
-    confidence: 0.4 # class name shows up broadly on any page built with the Elementor editor
+    confidence: 0.4 # class name shows up broadly on any page
 
 "Yoast SEO":
   - signal_type: html-body
     pattern: "This site is optimized with the Yoast SEO plugin"
-    confidence: 0.9 # debug comment Yoast injects into <head>; can be turned off but rarely is
+    confidence: 0.9 # can be turned off
   - signal_type: path
     pattern: "wp-content/plugins/wordpress-seo"
     confidence: 0.8
@@ -269,23 +272,23 @@ Elementor:
   - signal_type: header
     key: X-Powered-By
     pattern: "Next.js"
-    confidence: 0.7 # can be disabled via poweredByHeader: false in next.config.js
+    confidence: 0.7 # can be disabled via poweredByHeader: false
   - signal_type: header
     key: X-Nextjs-Cache
     pattern: ".+"
-    confidence: 0.6 # only present on ISR-enabled routes, and often stripped by a CDN in front
+    confidence: 0.6 # only present on ISR-enabled routes
   - signal_type: html-body
     pattern: "__NEXT_DATA__"
-    confidence: 0.85 # baked into the HTML at build time, survives header stripping
+    confidence: 0.85 # baked into the HTML at build time
   - signal_type: path
     pattern: "_next/static"
     confidence: 0.8
 
 jQuery:
   - signal_type: html-body
-    pattern: "jquery(\\.min)?\\.js"
-    confidence: 0.45 # extremely common and bundled by many other frameworks (WordPress default theme, Bootstrap, etc.), treat as a weak supporting signal only
-
+    pattern: "jquery[-.]?[\\d.]*(\\.min)?\\.js"
+    confidence: 0.8
+  
 Bootstrap:
   - signal_type: html-body
     pattern: "bootstrap(\\.min)?\\.css"
@@ -293,24 +296,27 @@ Bootstrap:
   - signal_type: html-body
     pattern: "bootstrap.bundle.min.js"
     confidence: 0.5
+  - signal_type: html-body
+    pattern: "bootstrap.min.js"
+    confidence: 0.5
 
 Nginx:
   - signal_type: header
     key: Server
     pattern: "nginx"
-    confidence: 0.5 # trivially spoofable/removable, and often masked by a CDN sitting in front
+    confidence: 0.5
 
 Apache:
   - signal_type: header
     key: Server
     pattern: "Apache"
-    confidence: 0.5 # same caveat as Nginx, easily hidden or overridden
+    confidence: 0.5
 
 Cloudflare:
   - signal_type: header
     key: CF-Ray
     pattern: ".+"
-    confidence: 0.9 # request-tracing header unique to Cloudflare's edge
+    confidence: 0.9 # unique to Cloudlfare edge
   - signal_type: header
     key: Server
     pattern: "cloudflare"
@@ -323,7 +329,7 @@ Cloudflare:
   - signal_type: cookie
     key: _ga
     pattern: ".+"
-    confidence: 0.5 # cookie name/format is GA-specific, but it's set client-side by JS, so a non-rendering crawler may never see it
+    confidence: 0.5 # can be client-set by JS
 
 "Google Tag Manager":
   - signal_type: html-body

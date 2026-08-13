@@ -17,7 +17,7 @@ async def get_response(url: str, protocol_type: str, semaphore, session, path: s
                     encoding = resolve_charset(response, raw)
                     return {"url": url, "can_be_accessed": False, "status": str(response.status), "error_type": str(response.status), 
                             "reason": str(response.reason),
-                            "headers": dict(response.headers), 
+                            "headers": {k.lower(): v for k, v in response.headers.items()}, 
                             "cookies": {name: morsel.value for name,morsel in response.cookies.items()}, "final-url": str(response.url),
                             "error_page_body" : await response.text(encoding=encoding, errors='replace')} 
                 elif response.status >= 400:
@@ -25,7 +25,8 @@ async def get_response(url: str, protocol_type: str, semaphore, session, path: s
                 else:
                     raw = await response.read()
                     encoding = resolve_charset(response, raw)
-                    return {"url": url, "can_be_accessed": True, "status": str(response.status), "headers": dict(response.headers), 
+                    return {"url": url, "can_be_accessed": True, "status": str(response.status), 
+                            "headers": {k.lower(): v for k, v in response.headers.items()}, 
                             "cookies": {name: morsel.value for name,morsel in response.cookies.items()}, "final-url": str(response.url),
                             "html-body" : await response.text(encoding=encoding, errors='replace')}            
         except aiohttp.ClientConnectorCertificateError as e:
