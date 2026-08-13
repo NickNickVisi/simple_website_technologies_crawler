@@ -3,4 +3,5 @@ selectolax
 pandas
 charset_normalizer
 pyyaml
+pyarrow
 aiodns

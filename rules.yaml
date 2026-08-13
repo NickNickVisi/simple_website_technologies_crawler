@@ -357,3 +357,29 @@ reCAPTCHA:
   - signal_type: path
     pattern: "recaptcha/api.js"
     confidence: 0.5
+
+"Dealer.com":
+  - signal_type: cookie
+    key: "ddc_diag_akam_clientIP"
+    pattern: ".+"
+    confidence: 0.9
+
+"GoDaddy Website Builder":
+  - signal_type: meta_generator
+    pattern: "Go Daddy Website Builder"
+    confidence: 0.9
+
+Webnode:
+  - signal_type: meta_generator
+    pattern: "Webnode"
+    confidence: 0.75
+
+"Google Fonts":
+  - signal_type: html-body
+    pattern: ["fonts.googleapis.com", "fonts.gstatic.com"]
+    confidence: 0.5
+
+"Font Awesome":
+  - signal_type: html-body
+    pattern: "[Ff]ont-?[Aa]wesome"
+    confidence: 0.55

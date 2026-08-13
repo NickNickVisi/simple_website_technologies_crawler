@@ -2,9 +2,8 @@ from pandas import read_parquet
 import asyncio
 import json
 import yaml
-import re
-from signal_analysis import *
-from web_requests import *
+from signal_analysis import match_signal
+from web_requests import go_through_domains, classify_results, cname_request_handler
 
 def is_https(raw_url: str):
     return "https://" in raw_url
@@ -76,8 +75,8 @@ if __name__ == '__main__':
 
     final_results, number_of_tech = match_signal(rules, results_dict)
 
-    f = open("results.json", "w")
-    json.dump(final_results, f, ensure_ascii=False, indent=2)
+    with open("results.json", "w") as f:
+        json.dump(final_results, f, ensure_ascii=False, indent=2)
 
-    # All technologies numbers, not unique
+    # Overall found technologies, not unique
     print("Number of found technologies: " + str(number_of_tech))

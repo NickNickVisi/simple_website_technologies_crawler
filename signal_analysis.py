@@ -35,10 +35,8 @@ def match_signal(rules, domains_dict: dict) -> dict:
 
         if d.get("html-body"):
             body_source = d["html-body"]
-            body_source_name = "HTML Body"
         else:
             body_source = d.get("error_page_body", "")
-            body_source_name = "Error Page Body"
         d["html-body"] = body_source
 
         if body_source:
