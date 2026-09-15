@@ -2099,10 +2099,38 @@
     }
   },
   "alabamabuildingcontractor.com": {
-    "No_tech_name": {
-      "confidence": 0,
+    "WordPress": {
+      "confidence": 0.9932,
       "proof": [
-        "Unable to reach website."
+        "Found in path, having the weight of 0.85",
+        "Found in path, having the weight of 0.85",
+        "Found in html-body, having the weight of 0.4",
+        "Found in robots, having the weight of 0.5"
+      ]
+    },
+    "WooCommerce": {
+      "confidence": 0.5,
+      "proof": [
+        "Found in html-body, having the weight of 0.5"
+      ]
+    },
+    "jQuery": {
+      "confidence": 0.8,
+      "proof": [
+        "Found in html-body, having the weight of 0.8"
+      ]
+    },
+    "Cloudflare": {
+      "confidence": 0.985,
+      "proof": [
+        "Found in header, having the weight of 0.9",
+        "Found in header, having the weight of 0.85"
+      ]
+    },
+    "Google Fonts": {
+      "confidence": 0.5,
+      "proof": [
+        "Found in html-body, having the weight of 0.5"
       ]
     }
   },
@@ -3637,27 +3665,6 @@
       ]
     }
   },
-  "herbalwise.ie": {
-    "Shopify": {
-      "confidence": 0.9988,
-      "proof": [
-        "Found in path, having the weight of 0.75",
-        "Found in html-body, having the weight of 0.4",
-        "Found in cookie, having the weight of 0.45",
-        "Found in cookie, having the weight of 0.3",
-        "Found in robots, having the weight of 0.5",
-        "Found in robots, having the weight of 0.6",
-        "Found in dns_cname, having the weight of 0.9"
-      ]
-    },
-    "Cloudflare": {
-      "confidence": 0.985,
-      "proof": [
-        "Found in header, having the weight of 0.9",
-        "Found in header, having the weight of 0.85"
-      ]
-    }
-  },
   "deepseass.com": {
     "WordPress": {
       "confidence": 0.9993,
@@ -4147,6 +4154,14 @@
       "confidence": 0.5,
       "proof": [
         "Found in header, having the weight of 0.5"
+      ]
+    }
+  },
+  "herbalwise.ie": {
+    "No_tech_name": {
+      "confidence": 0,
+      "proof": [
+        "Unable to reach website."
       ]
     }
   },
