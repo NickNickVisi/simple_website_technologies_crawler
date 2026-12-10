@@ -1,9 +1,12 @@
-from pandas import read_parquet
+from pathlib import Path
+from pandas import read_csv
 import asyncio
 import json
 import yaml
-from signal_analysis import match_signal
-from web_requests import go_through_domains, classify_results, cname_request_handler
+from .signal_analysis import match_signal
+from .web_requests import go_through_domains, classify_results, cname_request_handler
+
+PROJECT_ROOT = Path(__file__).resolve().parents[1]
 
 def is_https(raw_url: str):
     return "https://" in raw_url
@@ -17,7 +20,7 @@ def normalize_ruleset(rules):
     return rules
 
 if __name__ == '__main__':
-    df = read_parquet('domains_list.snappy.parquet')
+    df = read_csv(PROJECT_ROOT / 'data' / 'domains.csv')
 
     list_domains = df['root_domain'].to_list()
     results = asyncio.run(go_through_domains(list_domains))
@@ -70,12 +73,14 @@ if __name__ == '__main__':
             else:
                 d["dns_cname"] = ""
 
-    with open("rules.yaml") as f:
+    with open(PROJECT_ROOT / "config" / "rules.yaml") as f:
         rules = normalize_ruleset(yaml.safe_load(f))
 
     final_results, number_of_tech = match_signal(rules, results_dict)
 
-    with open("results.json", "w") as f:
+    results_path = PROJECT_ROOT / "results" / "results.json"
+    results_path.parent.mkdir(parents=True, exist_ok=True)
+    with open(results_path, "w") as f:
         json.dump(final_results, f, ensure_ascii=False, indent=2)
 
     # Overall found technologies, not unique
