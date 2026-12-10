@@ -44,7 +44,6 @@ config/rules.yaml maps each technology to one or more signals. A signal has a si
 config/rules.yaml                    Technology fingerprints
 data/domains.csv                     Domain input
 results/results.json                 Most recent output
-webscraper/convert_parquet_to_csv.py    Optional Parquet-to-CSV converter
 webscraper/__main__.py               Pipeline entry point
 webscraper/web_requests.py           HTTP and DNS requests
 webscraper/signal_analysis.py        Fingerprint matching
