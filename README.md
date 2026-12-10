@@ -30,8 +30,6 @@ The input and rules are resolved relative to the project, so the command can be 
 
 data/domains.csv must contain a root_domain header and one domain per row, for example example.com (without a URL scheme). The current input contains 200 domains.
 
-To convert another Parquet file with a root_domain column, run python -m webscraper.convert_parquet_to_csv path/to/domains.parquet. The converter writes data/domains.csv by default; pass a second path to choose a different output file.
-
 ## Output
 
 Each run overwrites results/results.json. The JSON object is keyed by domain; each value contains detected technologies, confidence scores, and proof strings. When no response body is available, the current matcher emits a No_tech_name placeholder.
